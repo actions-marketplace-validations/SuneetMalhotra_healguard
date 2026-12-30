@@ -2,13 +2,14 @@
 
 healguard follows [semantic versioning](https://semver.org). The public API is what [docs/API.md](docs/API.md) lists, plus the baseline file format.
 
-## Unreleased
+## 1.1.0
 
-Fingerprints are unchanged. One verdict changes (first item below).
+Fingerprints and the baseline file are unchanged, so baselines recorded with 1.0.0 work as they are. Verdicts change in two situations (the first two items below). The first can turn an `uncertain` heal into a failed check.
 
 ### Fixed
 
 - Names made only of symbols, such as "+" and "-", counted as overlapping, so a plus button healed to a minus button was `uncertain`. It is now `different`. The cost: a symbol swapped for a similar one, such as "×" for "✕", is now `different` too. Found by the independent [self-healing locator benchmark](https://github.com/niranjankagri/self-healing-locator-benchmark) (case EXT-076).
+- A message that gained `role="alert"`, `"status"` or `"log"` and kept its text and tag was `different`, so the right message was rejected. The role no longer decides there: the verdict is `same`, or `uncertain` if the heading or container changed too. Raised by Niranjan Kumar Agri, whose [self-healing locator benchmark](https://github.com/niranjankagri/self-healing-locator-benchmark) covers it (case EXT-129).
 - When the healed element holds the old text plus more and has lost its heading or container, the reason now says it may be a container around the element, not a "possible copy edit". The verdict is still `uncertain`. Same source (case HLM-06).
 
 ### Changed
